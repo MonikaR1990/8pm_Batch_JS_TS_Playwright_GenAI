@@ -1,3 +1,13 @@
+// import * as test from '../JavaScript/Modules.js'
+
+// test.greet("Bala")
+
+// test.add(6, 8)
+
+// test.sub(10, 5)
+
+// console.log(test.schoolName)
+
 import { greet, add, sub } from '../JavaScript/Modules.js'
 
 import { schoolName, pi } from '../JavaScript/Modules.js'

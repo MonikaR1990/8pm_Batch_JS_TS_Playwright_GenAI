@@ -121,3 +121,124 @@ const updateUser = {
 }
 
 //Copies or Expand array and object values 
+
+//7. Rest Operator (it collects multiple values into single array)
+
+const flowers = ["Jasmine", "Rose", "Lilly", "Lotus", "Sun flower"]
+
+const [f1, f2, ...remainFlowers] = flowers
+
+console.log(f1)  //Jasmine 
+console.log(f2)  //Rose 
+console.log(remainFlowers)  //["Lilly", "Lotus", "Sun flower"]
+
+//Rest Parameter
+function total(...numbers)
+{
+    console.log(numbers.reduce((sum, n)=>sum+n, 10))
+}
+
+total(10, 20, 30, 40)
+
+//8. Classes 
+
+//class is a blue print. class consists of properties (variable) and methods (function) that its obeject can have
+
+//High Level ==> Class Interface, ENum  ==> Pascal Case
+//next level ==> variables, methods, objects ==> Camel Case
+
+class BankAccount
+{
+    constructor(accountHolder, balance)
+    {
+        this.accountHolder = accountHolder
+        this.balance = balance
+    }
+
+    withdraw(amount)
+    {
+        this.balance -= amount
+        console.log(this.balance)
+    }
+    deposit(amount)
+    {
+        this.balance += amount
+        console.log(this.balance)
+
+    }
+
+}
+
+let ba1 = new BankAccount("Bala", 5000)
+ba1.withdraw(1000)
+ba1.deposit(2000)
+
+
+let ba2 = new BankAccount("Priya", 5000)
+
+let ba3 = new BankAccount("Sofia", 5000)
+
+
+//class -> Bank Account
+//Properties -> account holder name, balance
+//methods --> withdraw and deposit
+//object --> individual bank account
+
+//constructor --> it is special method, which is used to initialize the object, when the obeject create the constructor is called first
+//this it refers the current object
+
+//super --> child classes to access the parent class constructor and methods
+
+
+//9. Modules  --> Share codes between files
+
+//export --> makes the functions, variables, classes available to the other files 
+//import --> brings exported functions, variables, classes into the current file
+
+// * as test (object)
+
+//10. Promise (It s used to Handle the Asynchronus process)
+
+//It is JS object that represent the eventual  result (success or failed) of an asynchronous process
+
+// Pending (Operation Still in Process)
+// FullFilled (Operation Successed)
+// Rejected (Operation Failed)
+
+// Promise Handle by
+    //then()
+    //catch()
+
+// 2017 - async - await (simpler way to handle promise)
+//async ==> makes a function returns a Promise
+//await ==> waits for the Promise is completed and then it continuing asynchronous process
+
+//11. for..of (iterates through the values of an array)
+
+let course = ["Java", "JS", "Python", "C#", "C", "C++", "Java"]
+
+for(let language of course)
+{
+    console.log(language)
+}
+
+//12. Enhanced Object literals
+
+// let students = {
+//     name: "Bala",
+//     id: 101,
+//     age: 12
+// }
+
+// object ==> Destructuring
+
+//variables ==> one object
+
+const sname = "Bala"
+const sid = 110
+const stage = 12 
+
+const students = { sname, sid, stage }
+
+console.log(students)
+
