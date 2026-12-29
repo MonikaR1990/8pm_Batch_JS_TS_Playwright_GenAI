@@ -1,0 +1,173 @@
+API = Application Programming Interface
+
+API
+
+client side = it runs on the user's device (browser, mobile app, etc.) and interacts with the server-side API to request data or perform actions.
+server side = it runs on the server and handles requests from the client-side API, processes data, and sends responses back to the client.
+database = store the data
+
+browser --> API (login request) --> server side (validate credentials) --> database (check user data) --> server side (send response) --> API (return login status) --> browser (display result)
+
+//API testing
+
+accept the correct request
+return the correct response
+return the correct status code
+validate the response data
+handle error scenarios
+ensure security measures are in place (authentication, authorization, etc.)
+
+//Types of API
+
+REST API = Representational State Transfer API.
+             It uses HTTP methods (GET, POST, PUT, DELETE) to perform CRUD operations on resources. 
+             Format is usually JSON or XML.
+
+SOAP API = Simple Object Access Protocol API. XML based.
+
+GraphQL API = A query language for APIs that allows clients to request only the data they need. It uses a single endpoint and allows for more efficient data retrieval.
+        
+WebSocket API = chat applications, live dashboards, online gaming, etc.
+
+HTTP methods (CRUD operations)
+GET - Retrieve data
+POST - Create new data
+PUT - Update existing data
+DELETE - Remove data
+PATCH - Partially update data
+
+//API Request
+    Request URL / Endpoint
+    Headers 
+    Query Parameters / path parameters  (https://fakestoreapi.com/products?limit=5)  https://fakestoreapi.com/products/2
+    Request Body (for POST, PUT, PATCH requests)
+
+{
+    "id": 1,
+    "title": "abc product",
+}
+
+
+//API Response
+    Status Code
+    Headers
+    Response Time
+    Response Body (data returned from the server)
+
+    //JSON Response Example
+    {
+    "id": 1,
+    "title": "Fjallraven - Foldsack No. 1 Backpack, Fits 15 Laptops",
+    "price": 109.95,
+    "description": "Your perfect pack for everyday use and walks in the forest. Stash your laptop (up to 15 inches) in the padded sleeve, your everyday",
+    "category": "men's clothing",
+    "image": "https://fakestoreapi.com/img/81fPKd-2AYL._AC_SL1500_t.png",
+    "rating": {
+      "rate": 3.9,
+      "count": 120
+    }
+  },
+
+  //Status Code
+
+  100 - 599
+
+  1XX - Series (100-199) => Information
+  2XX - Series (200-299) => Success
+  3XX - Serise (300-399) => Redirect
+  4XX - Series (400-499) => Client Error
+  5XX - Series (500-599) => Server Error
+
+200 - OK
+201 - Created (new resource/data are successfully created)
+202 - Server accepted your request, but response may take time
+204 - No Content (the request was successful, but no response)
+
+301 - Moved Resource permenatly moved to another url
+302 - temp resources are moved to another url
+
+400 - Bad Request
+401 - Unauthorized 
+402 - Payment Required
+403 - Forbidden 
+404 - Not Found
+405 - Method Not allowed
+408 - Request Timeout
+409 - Conflict (Duplicate)
+
+500 - Internal Server error (application bug, coonfiguration)
+501 - Not Implemented (Server doesn't support some methods)
+502 - Bad Gateway
+503 - Server Unavailable (maintanance, shutdown)
+
+
+
+
+1 "ABC"
+1 "ABC"
+
+
+
+
+
+
+400:
+
+Request Body
+{
+    "name": "Arun",
+    "email": "arun@gmail.com"
+    "age": 12
+}
+
+response body
+{
+    "status": 400
+    "message": "Invalid Request data"
+}
+
+401:
+
+LoginAPI --> GET/api/users/profile
+
+{
+    "status": 401
+    "message": "Authentication token is required"
+}
+
+Admin ==> can access all employess record
+Manager ==> Can access team records
+Employees ==> can't access admin setting 403 Forbidden
+
+
+//Main method
+
+request method
+==============
+request.get()
+request.post()
+request.put()
+request.delete()
+request.patch()
+
+
+response method
+================
+response.status()
+response.statusText()
+response.ok()
+response.json()
+response.text()
+response.headers()
+response.url()
+response.body()
+
+//Request Options
+url
+headers
+data
+params
+timeout
+form
+
+
